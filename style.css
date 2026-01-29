@@ -1,0 +1,364 @@
+/* =========================================
+   NAVY DASHBOARD UI (Streamlit) - Backtracking
+   ========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap");
+
+:root{
+  --bg1:#070B17;
+  --bg2:#0B1A3A;
+  --bg3:#07101F;
+
+  --glass: rgba(255,255,255,.07);
+  --glass2: rgba(255,255,255,.11);
+  --stroke: rgba(255,255,255,.14);
+
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.68);
+
+  --primary:#60a5fa;
+  --primary2:#3b82f6;
+  --accent:#22c55e;
+
+  --shadow: 0 18px 60px rgba(0,0,0,.45);
+}
+
+/* kill Streamlit chrome */
+#MainMenu, footer, header{display:none !important;}
+div[data-testid="stHeader"],
+div[data-testid="stToolbar"],
+div[data-testid="stDecoration"],
+div[data-testid="stStatusWidget"]{display:none !important;}
+div[data-testid="stAppViewContainer"] > .main{padding-top:0 !important;}
+
+.stApp{
+  background:
+    radial-gradient(1100px 700px at 15% 20%, rgba(96,165,250,.25), transparent 60%),
+    radial-gradient(900px 600px at 85% 18%, rgba(59,130,246,.18), transparent 55%),
+    radial-gradient(900px 600px at 50% 92%, rgba(34,197,94,.10), transparent 60%),
+    linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 55%, var(--bg3) 100%);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.block-container{
+  max-width: 1240px;
+  padding-top: 1.2rem;
+  padding-bottom: 2.2rem;
+}
+
+/* ===== Sidebar look like dashboard ===== */
+section[data-testid="stSidebar"]{
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)) !important;
+  border-right: 1px solid rgba(255,255,255,.14) !important;
+  backdrop-filter: blur(18px) !important;
+}
+section[data-testid="stSidebar"] *{ color: var(--text) !important; }
+section[data-testid="stSidebar"] .block-container{ padding-top: 1.1rem !important; }
+
+.brand{
+  padding: 14px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+}
+.brand .t1{ font-size: 1.18rem; font-weight: 900; line-height: 1.25; }
+.brand .t2{ margin-top: 8px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+
+/* Radio in sidebar styled as menu pills */
+section[data-testid="stSidebar"] div[role="radiogroup"]{
+  gap: 10px !important;
+}
+section[data-testid="stSidebar"] label[data-baseweb="radio"]{
+  background: rgba(255,255,255,.05) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 16px !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  transition: transform .14s ease, filter .14s ease;
+}
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+section[data-testid="stSidebar"] label[data-baseweb="radio"] span{
+  font-weight: 800 !important;
+}
+section[data-testid="stSidebar"] input[type="radio"]{
+  accent-color: var(--primary2) !important;
+}
+
+/* ===== Cards ===== */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.06));
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  padding: 18px 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.h1{
+  margin: 0 0 6px;
+  font-size: clamp(1.55rem, 2.2vw, 2.15rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.p{
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.badge{
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 900;
+}
+
+/* Login center card */
+.center{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 120px;
+}
+
+
+.login-card{
+  width: min(780px, 96vw);
+  padding: 22px 22px;
+}
+
+/* Inputs */
+div[data-baseweb="input"]{
+  background: rgba(255,255,255,.10) !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 16px !important;
+}
+div[data-baseweb="input"]:focus-within{
+  border-color: rgba(96,165,250,.75) !important;
+  box-shadow: 0 0 0 4px rgba(96,165,250,.18) !important;
+}
+
+/* label */
+div[data-testid="stTextInput"] label p{
+  color: rgba(255,255,255,.72) !important;
+  font-weight: 800 !important;
+}
+
+/* teks input jadi HITAM */
+input{
+  background: transparent !important;
+  color: #0b1220 !important;
+  font-weight: 800 !important;
+}
+
+/* placeholder gelap */
+input::placeholder{
+  color: rgba(11,18,32,.55) !important;
+  font-weight: 700 !important;
+}
+
+/* Buttons */
+.stButton>button,
+.stDownloadButton>button{
+  background: linear-gradient(135deg, var(--primary2), var(--primary)) !important;
+  color: white !important;
+  border-radius: 16px !important;
+  padding: 0.82rem 1.25rem !important;
+  font-weight: 900 !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: 0 14px 32px rgba(59,130,246,.22) !important;
+  transition: transform .16s ease, filter .16s ease, box-shadow .16s ease !important;
+}
+.stButton>button:hover,
+.stDownloadButton>button:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 42px rgba(59,130,246,.28) !important;
+}
+
+/* Alert success */
+.alert{
+  border-radius: 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(34,197,94,.35);
+  background: linear-gradient(90deg, rgba(34,197,94,.10), rgba(255,255,255,.03));
+}
+.alert .t{
+  font-weight: 900;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.dot{
+  width: 18px; height: 18px;
+  border-radius: 6px;
+  background: rgba(34,197,94,.95);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color: #07101F;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+/* top-right time chip */
+.topbar{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.timechip{
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: var(--muted);
+  font-weight: 900;
+}
+
+/* Stats grid */
+.stats{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+@media (max-width: 1100px){
+  .stats{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px){
+  .stats{ grid-template-columns: 1fr; }
+}
+
+.stat{
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  padding: 14px 14px;
+}
+.stat .k{
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 900;
+}
+.stat .v{
+  margin-top: 6px;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+/* List rows */
+.data-card{
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  padding: 14px 14px;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap: 10px;
+  padding: 12px 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.10);
+  margin-top: 10px;
+}
+.row .title{ font-weight: 900; }
+.row .meta{ color: var(--muted); font-size: .9rem; margin-top: 4px; }
+.tag{
+  display:inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  font-weight: 900;
+  font-size: .82rem;
+  height: fit-content;
+}
+
+
+
+/* Links */
+a{ color: rgba(147,197,253,.95) !important; }
+a:hover{ color: rgba(191,219,254,.95) !important; }
+
+/* ===== Kalender GRID (DIV) - FINAL ===== */
+.cal-grid-wrap{ margin-top: 12px; }
+
+.cal-grid{
+  display: grid;
+  gap: 10px;
+  /* kolom jam + jumlah hari dinamis dari python via inline style,
+     jadi di sini tidak perlu grid-template-columns */
+}
+
+.cal-grid .corner,
+.cal-grid .hcell,
+.cal-grid .tcell,
+.cal-grid .cell{
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.cal-grid .corner,
+.cal-grid .hcell{
+  font-weight: 900;
+  background: rgba(255,255,255,.10);
+}
+
+.cal-grid .tcell{
+  background: rgba(255,255,255,.07);
+}
+
+.cal-grid .cell{
+  min-height: 120px;
+}
+
+/* ⛔ jangan pakai .time global, khususkan untuk kalender */
+.cal-grid .time{
+  font-weight: 900;
+  opacity: .85;
+}
+
+/* ⛔ jangan pakai .card-item global, khususkan untuk kalender */
+.cal-grid .card-item{
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+}
+
+.cal-grid .card-item .t{ font-weight: 900; margin-bottom: 6px; }
+.cal-grid .card-item .s{ color: rgba(255,255,255,.70); font-size: .85rem; }
+
+.cal-grid .empty{
+  color: rgba(255,255,255,.35);
+  font-weight: 800;
+  padding: 16px 0;
+  text-align:center;
+  border: 1px dashed rgba(255,255,255,.12);
+  border-radius: 12px;
+  margin-top: 10px;
+}
+.login-card{
+  position: relative;
+  z-index: 10;
+}
